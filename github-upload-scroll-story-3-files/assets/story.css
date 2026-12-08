@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Vigyapan Studio - scroll-story scenes (the "cinematic" scroll effects).
+   Three scenes: 1) a business that pulls apart in 3D, 2) a road that draws itself,
+   3) a gallery of our work that slides sideways while you scroll down.
+   Without JavaScript (or with "reduced motion") every scene is a calm, still picture.
+   ========================================================================== */
+
+/* ---------- shared ---------- */
+.sc{position:relative; width:100vw; margin-left:calc(50% - 50vw); margin-block:34px 6px; --p:0; --ex:1; --rt:0; --wx:.5; --ph:0}
+.sc-pin{position:relative; min-height:560px; padding:70px 16px 60px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; isolation:isolate}
+.sc-glow{position:absolute; inset:-10% -10%; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(46% 42% at 50% 55%, rgba(255,122,61,.30), transparent 70%),
+    radial-gradient(34% 34% at 78% 30%, rgba(240,70,127,.24), transparent 70%),
+    radial-gradient(30% 30% at 20% 70%, rgba(139,92,246,.20), transparent 70%);
+  filter:hue-rotate(calc(var(--ph) * 1deg))}
+.sc-glow{-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent); mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+.sc-word{position:absolute; left:0; top:50%; z-index:-1; white-space:nowrap; pointer-events:none; user-select:none;
+  font-family:var(--display); font-weight:800; line-height:.9; letter-spacing:-.04em; text-transform:uppercase;
+  font-size:clamp(5.2rem,23vw,19rem); color:transparent; -webkit-text-stroke:2px rgba(255,236,224,.30);
+  will-change:transform}
+.sc-word.w1{transform:translate3d(calc((var(--wx) - .5) * -70vw),-98%,0)}
+.sc-word.w2{transform:translate3d(calc((var(--wx) - .5) * 70vw - 20vw),-2%,0); -webkit-text-stroke-color:rgba(255,183,43,.42)}
+.sc-top{text-align:center; max-width:34rem; position:relative; z-index:2}
+.sc-top .eyebrow{display:inline-block}
+.sc-top h2{margin:8px 0 0}
+.sc-top h2::after{margin-inline:auto}
+.sc-top p{color:var(--mute); margin:12px auto 0; max-width:30rem}
+
+/* when scripts + motion are on: the scene becomes tall and the stage sticks to the screen */
+html.sc-on .sc{height:calc(var(--len,300) * 1svh)}
+@supports not (height:1svh){ html.sc-on .sc{height:calc(var(--len,300) * 1vh)} }
+html.sc-on .sc-pin{position:sticky; top:0; height:100vh; height:100svh; padding-block:84px 40px}
+
+/* ---------- scene 1: the business that pulls apart ---------- */
+.xwrap{position:relative; width:min(88vw,430px); height:min(46svh,360px); margin-top:22px; perspective:1500px; perspective-origin:50% 40%}
+.xobj{position:absolute; left:50%; top:50%; width:264px; height:176px; margin:-88px 0 0 -132px; transform-style:preserve-3d;
+  transform:rotateX(calc(var(--ex) * 58deg)) rotateZ(calc(var(--ex) * -32deg + var(--rt) * 1deg)) scale(calc(1 + var(--ex) * .02))}
+.xl{position:absolute; inset:0; border-radius:16px; border:1px solid rgba(255,255,255,.28); padding:12px;
+  background:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.05)), rgba(34,14,24,.95);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 20px 40px rgba(0,0,0,.35);
+  transform:translateZ(calc(var(--ex) * var(--z) * 1px)); transform-style:preserve-3d; display:flex; flex-direction:column; gap:7px}
+.xl .tag{position:absolute; right:-6px; top:50%; transform:translate(100%,-50%) rotateZ(calc(var(--ex) * 32deg - var(--rt) * 1deg)) rotateX(calc(var(--ex) * -58deg));
+  font:600 .72rem/1 var(--mono, monospace); letter-spacing:.04em; color:var(--ink); white-space:nowrap; padding:6px 10px; border-radius:99px;
+  background:rgba(20,8,14,.8); border:1px solid rgba(255,255,255,.22); opacity:calc((var(--ex) - .55) * 2.5)}
+.xl .bar{height:8px; border-radius:6px; background:rgba(255,255,255,.2)}
+.xl .bar.s{width:60%} .xl .bar.g{background:linear-gradient(90deg,#FFB72B,#FF7A3D)}
+.xl .row{display:flex; gap:6px; align-items:center}
+.xl .blk{flex:1; border-radius:9px; background:rgba(255,255,255,.12)}
+.xl .dots{display:flex; gap:4px} .xl .dots i{width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.35)}
+.xl.l0{--z:-190; background:linear-gradient(150deg,rgba(111,231,190,.28),rgba(111,231,190,.05)), rgba(20,16,22,.95)}
+.xl.l1{--z:-95; background:linear-gradient(150deg,rgba(139,92,246,.34),rgba(139,92,246,.06)), rgba(24,12,30,.95)}
+.xl.l2{--z:0;  background:linear-gradient(150deg,rgba(240,70,127,.32),rgba(240,70,127,.06)), rgba(34,12,24,.95)}
+.xl.l3{--z:95; background:linear-gradient(150deg,rgba(255,122,61,.34),rgba(255,122,61,.06)), rgba(36,16,12,.95)}
+.xl.l4{--z:190; background:linear-gradient(150deg,rgba(255,183,43,.36),rgba(255,183,43,.07)), rgba(38,22,10,.80)}
+.xl .cal{display:grid; grid-template-columns:repeat(7,1fr); gap:4px; flex:1}
+.xl .cal i{border-radius:4px; background:rgba(255,255,255,.14)} .xl .cal i.on{background:#FF7A3D}
+.xl .wa{align-self:flex-start; padding:7px 10px; border-radius:12px 12px 12px 3px; background:rgba(111,231,190,.9); color:#06241A; font:700 .72rem/1.2 var(--body)}
+.xl .wa.me{align-self:flex-end; background:rgba(255,255,255,.88); color:#2B1200; border-radius:12px 12px 3px 12px}
+.xl .rs{font:800 1.3rem/1 var(--display); color:#6FE7BE}
+.xl .field{height:22px; border-radius:7px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.2)}
+.xl .go{margin-top:auto; align-self:flex-start; padding:6px 14px; border-radius:99px; background:#FFB72B; color:#2B1200; font:800 .72rem/1 var(--display)}
+.xcap{position:relative; z-index:2; margin-top:12px; min-height:3.2em; text-align:center; width:min(92vw,520px)}
+.xcap span{position:absolute; inset:0; display:block; text-align:center; font:700 clamp(1rem,2.6vw,1.25rem)/1.25 var(--display); color:var(--ink); opacity:0; transform:translateY(10px); transition:opacity .35s, transform .35s}
+.xcap span.on{opacity:1; transform:none}
+.xcap b{color:var(--gold)}
+html:not(.sc-on) .xcap{min-height:0; display:grid; gap:8px}
+html:not(.sc-on) .xcap span{position:static; opacity:1; transform:none}
+
+/* ---------- scene 2: the road ---------- */
+.rdwrap{position:relative; width:min(1000px,94vw); margin-top:18px}
+.rdwrap svg{display:block; width:100%; height:auto; overflow:visible}
+.rd-base{fill:none; stroke:rgba(255,236,224,.10); stroke-width:34; stroke-linecap:round}
+.rd-mid{fill:none; stroke:rgba(255,236,224,.30); stroke-width:2.5; stroke-linecap:round; stroke-dasharray:.006 .012}
+.rd-fill{fill:none; stroke:url(#rdG); stroke-width:10; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0; filter:drop-shadow(0 0 8px rgba(255,122,61,.7))}
+.rd-car{fill:#FFB72B; stroke:#2B1200; stroke-width:3; filter:drop-shadow(0 0 10px rgba(255,183,43,.9))}
+.rd-pt circle{fill:rgba(26,10,18,.95); stroke:rgba(255,236,224,.4); stroke-width:3; transition:fill .4s, stroke .4s}
+.rd-pt text{font:800 15px var(--display); fill:var(--ink); text-anchor:middle; dominant-baseline:central}
+.rd-pt.on circle{fill:#FFB72B; stroke:#FFE2A8} .rd-pt.on text{fill:#2B1200}
+.rdcards{position:relative; z-index:2; width:min(1000px,94vw); margin:18px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:12px; counter-reset:none}
+.ms{padding:14px 15px; border-radius:16px; border:1px solid var(--glass-line); background:var(--glass), rgba(26,10,18,.62);
+  box-shadow:var(--glass-shadow); opacity:.4; transform:translateY(8px); transition:opacity .5s, transform .5s, border-color .5s, box-shadow .5s}
+.ms.on{opacity:1; transform:none; border-color:rgba(255,183,43,.7); box-shadow:var(--glass-shadow), 0 0 28px rgba(255,122,61,.3)}
+.ms b{display:block; font:800 1rem/1.15 var(--display); color:var(--ink)}
+.ms b i{display:inline-grid; place-items:center; width:22px; height:22px; margin-right:8px; border-radius:50%; font:800 .74rem/1 var(--display); font-style:normal; background:linear-gradient(135deg,#FFB72B,#F0467F); color:#2B1200}
+.ms p{margin:7px 0 0; font-size:.82rem; line-height:1.45; color:var(--mute)}
+html:not(.sc-on) .ms{opacity:1; transform:none}
+.rd-days{position:relative; z-index:2; margin-top:14px; font:800 .9rem/1 var(--display); color:var(--gold); letter-spacing:.05em; text-transform:uppercase; opacity:calc((var(--p) - .85) * 7)}
+html:not(.sc-on) .rd-days{opacity:1}
+
+/* ---------- scene 3: our work, sliding sideways ---------- */
+.gal-head{position:relative; z-index:2; width:min(1080px,100%); padding-inline:4px}
+.gal-head .sub{color:var(--mute); max-width:40em; margin:6px 0 0; font-size:1rem}
+.gal-view{position:relative; z-index:2; width:100%; margin-top:20px}
+.gal-track{display:flex; gap:18px; padding:8px max(16px, calc((100vw - 1080px) / 2)) 22px; width:max-content; will-change:transform}
+.wk{flex:none; width:min(300px,76vw); border-radius:20px; border:1px solid var(--glass-line); background:var(--glass), rgba(26,10,18,.55);
+  box-shadow:var(--glass-shadow); padding:12px 12px 16px; display:flex; flex-direction:column; gap:10px; transition:transform .4s cubic-bezier(.2,.8,.2,1), border-color .3s}
+.wk:hover{transform:translateY(-6px); border-color:rgba(255,183,43,.55)}
+.wk .kind{display:flex; justify-content:space-between; align-items:center; font:600 .68rem/1 var(--mono, monospace); letter-spacing:.06em; text-transform:uppercase; color:var(--mute); padding:2px 4px 0}
+.wk .kind b{color:hsl(var(--h) 90% 72%); font-weight:600}
+.wk h3{margin:0 4px; font-size:1.08rem; line-height:1.2}
+.wk p{margin:0 4px; font-size:.86rem; line-height:1.45; color:var(--mute)}
+.wk ul{display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:2px 4px 0; padding:0}
+.wk li{font-size:.7rem; padding:4px 9px; border-radius:99px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); color:var(--ink)}
+.wk .more{margin:2px 4px 0; font:700 .8rem/1 var(--display); color:var(--gold); text-decoration:none}
+/* the little picture on each card (an illustration, not a real screenshot) */
+.mk{position:relative; height:158px; border-radius:14px; overflow:hidden; --c1:hsl(var(--h) 85% 62%); --c2:hsl(calc(var(--h) + 40) 85% 58%);
+  background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.02)), rgba(14,5,10,.7); border:1px solid rgba(255,255,255,.12)}
+.mk .bar{display:flex; gap:4px; padding:7px 9px} .mk .bar i{width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.3)}
+.mk .hero{margin:0 9px; height:50px; border-radius:9px; background:linear-gradient(120deg,var(--c1),var(--c2)); position:relative; overflow:hidden}
+.mk .hero::after{content:""; position:absolute; left:9px; top:11px; width:46%; height:7px; border-radius:5px; background:rgba(255,255,255,.85); box-shadow:0 13px 0 -1px rgba(255,255,255,.5), 0 26px 0 -3px rgba(255,255,255,.35)}
+.mk .tiles{display:flex; gap:6px; padding:8px 9px 0} .mk .tiles i{flex:1; height:44px; border-radius:8px; background:rgba(255,255,255,.1); position:relative}
+.mk .tiles i::before{content:""; position:absolute; left:7px; top:7px; width:16px; height:16px; border-radius:5px; background:var(--c1); opacity:.9}
+.mk .tiles i:nth-child(2)::before{background:var(--c2)}
+.mk.tool{display:flex}
+.mk.tool .side{width:28%; padding:10px 8px; display:flex; flex-direction:column; gap:6px; background:rgba(255,255,255,.05); border-right:1px solid rgba(255,255,255,.1)}
+.mk.tool .side i{height:7px; border-radius:4px; background:rgba(255,255,255,.2)} .mk.tool .side i:first-child{background:var(--c1)}
+.mk.tool .main{flex:1; padding:10px; display:flex; flex-direction:column; gap:7px}
+.mk.tool .main .row{height:16px; border-radius:6px; background:rgba(255,255,255,.1); position:relative}
+.mk.tool .main .row::after{content:""; position:absolute; right:5px; top:4px; width:26px; height:8px; border-radius:5px; background:var(--c1)}
+.mk.tool .main .row:nth-child(even)::after{background:var(--c2)}
+.mk.tool .bars{margin-top:auto; display:flex; align-items:flex-end; gap:5px; height:40px} .mk.tool .bars i{flex:1; border-radius:4px 4px 0 0; background:linear-gradient(var(--c1),var(--c2)); opacity:.85}
+.mk.reel{display:flex; justify-content:center; align-items:center}
+.mk.reel .ph{width:78px; height:132px; border-radius:14px; border:2px solid rgba(255,255,255,.35); background:linear-gradient(170deg,var(--c1),var(--c2)); position:relative; box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.mk.reel .ph::before{content:""; position:absolute; left:50%; top:46%; margin:-12px 0 0 -8px; border-left:20px solid #fff; border-top:12px solid transparent; border-bottom:12px solid transparent}
+.mk.reel .ph::after{content:""; position:absolute; left:8px; right:8px; bottom:9px; height:4px; border-radius:3px; background:rgba(255,255,255,.4); box-shadow:inset 36px 0 0 #fff}
+.mk.reel .ph.b{position:absolute; transform:translateX(-62px) rotate(-8deg) scale(.82); opacity:.6; filter:hue-rotate(40deg)}
+.mk.reel .ph.c{position:absolute; transform:translateX(62px) rotate(8deg) scale(.82); opacity:.6; filter:hue-rotate(-40deg)}
+.mk.reel .ph.b::before,.mk.reel .ph.b::after,.mk.reel .ph.c::before,.mk.reel .ph.c::after{display:none}
+.mk .ill{position:absolute; right:7px; bottom:5px; font:600 .56rem/1 var(--mono, monospace); letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.4)}
+
+.gal-foot{position:relative; z-index:2; width:min(1080px,100%); padding-inline:4px; display:flex; align-items:center; gap:14px; margin-top:4px}
+.gal-prog{flex:1; height:4px; border-radius:4px; background:rgba(255,255,255,.12); overflow:hidden}
+.gal-prog i{display:block; height:100%; width:calc(var(--p) * 100%); border-radius:4px; background:linear-gradient(90deg,#FFB72B,#FF7A3D,#F0467F)}
+.gal-count{font:600 .8rem/1 var(--mono, monospace); color:var(--mute); letter-spacing:.04em; min-width:5.5em; text-align:right}
+.gal-count b{color:var(--gold)}
+.gal-hint{display:none}
+
+/* gallery without the pin (phones, tablets, reduced motion): finger-swipe row */
+html:not(.sc-gal-on) .gal-view{overflow-x:auto; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; scrollbar-width:none}
+html:not(.sc-gal-on) .gal-view::-webkit-scrollbar{display:none}
+html:not(.sc-gal-on) .wk{scroll-snap-align:center}
+html:not(.sc-gal-on) .gal-foot{display:none}
+html:not(.sc-gal-on) .gal-hint{display:block; text-align:center; color:var(--mute); font-size:.78rem; margin-top:4px; position:relative; z-index:2}
+html:not(.sc-gal-on) .sc-gal{margin-block:34px 0}
+html:not(.sc-gal-on) .sc-gal .sc-pin{min-height:0; padding-block:40px 30px}
+html.sc-on:not(.sc-gal-on) .sc-gal{height:auto}
+html.sc-on:not(.sc-gal-on) .sc-gal .sc-pin{position:relative; height:auto}
+
+/* ---------- small screens ---------- */
+@media (max-width:700px){
+  .xobj{width:212px; height:142px; margin:-71px 0 0 -106px}
+  .xwrap{height:min(42svh,320px)}
+  .xl{padding:9px; gap:5px} .xl .tag{font-size:.64rem; padding:5px 8px}
+  .sc-word{-webkit-text-stroke-width:1.5px}
+  .rdcards{grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+  .ms{padding:10px 11px} .ms b{font-size:.86rem} .ms p{font-size:.72rem; margin-top:5px}
+  .rd-pt text{font-size:18px}
+  html.sc-on .sc-pin{padding-block:70px 28px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sc-word{transform:translate3d(-8vw,-50%,0)!important}
+  .xl .tag{opacity:1}
+}
+@media (max-height:700px) and (min-width:701px){ .mk{height:122px} .mk .hero{height:42px} .mk .tiles i{height:30px} .wk{gap:7px} }
+
+/* calm fallback (no scripts / reduced motion): give the picture room, show one caption */
+html:not(.sc-on) .sc-build .sc-pin{padding-block:90px 70px}
+html:not(.sc-on) .xwrap{margin-block:120px 80px; height:300px}
+html:not(.sc-on) .xcap span:not(:nth-child(3)){display:none}
+html:not(.sc-on) .sc-road .sc-pin{padding-block:70px 60px}
+html:not(.sc-on) .xl .tag{display:none}
