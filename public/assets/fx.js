@@ -342,3 +342,14 @@
   function start() { try { run(); } catch (err) { root.classList.add('fx-show'); if (W.console) console.warn('fx:', err); } }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* ---------- Christmas theme: on from 18 Dec to 25 Dec 2026 (India time), gone from 26 Dec ---------- */
+(function () {
+  try {
+    var now = new Date(), ist = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 330 * 60000);
+    var key = ist.getFullYear() * 10000 + (ist.getMonth() + 1) * 100 + ist.getDate();
+    if (key < 20261218 || key > 20261225) return;
+    var d = document, l = d.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/xmas.css'; d.head.appendChild(l);
+    var s = d.createElement('script'); s.src = '/assets/xmas.js'; s.defer = true; d.head.appendChild(s);
+  } catch (e) {}
+})();
