@@ -7,13 +7,12 @@
 
 /* ---------- shared ---------- */
 .sc{position:relative; width:100vw; margin-left:calc(50% - 50vw); margin-block:34px 6px; --p:0; --ex:1; --rt:0; --wx:.5; --ph:0}
-.sc-pin{position:relative; min-height:560px; padding:70px 16px 60px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; isolation:isolate}
+.sc-pin{position:relative; min-height:560px; padding:70px 16px 60px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; isolation:isolate; contain:layout paint}
 .sc-glow{position:absolute; inset:-10% -10%; z-index:-2; pointer-events:none;
   background:
     radial-gradient(46% 42% at 50% 55%, rgba(255,122,61,.30), transparent 70%),
     radial-gradient(34% 34% at 78% 30%, rgba(240,70,127,.24), transparent 70%),
-    radial-gradient(30% 30% at 20% 70%, rgba(139,92,246,.20), transparent 70%);
-  filter:hue-rotate(calc(var(--ph) * 1deg))}
+    radial-gradient(30% 30% at 20% 70%, rgba(139,92,246,.20), transparent 70%)}
 .sc-glow{-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent); mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
 .sc-word{position:absolute; left:0; top:50%; z-index:-1; white-space:nowrap; pointer-events:none; user-select:none;
   font-family:var(--display); font-weight:800; line-height:.9; letter-spacing:-.04em; text-transform:uppercase;
@@ -34,7 +33,7 @@ html.sc-on .sc-pin{position:sticky; top:0; height:100vh; height:100svh; padding-
 
 /* ---------- scene 1: the business that pulls apart ---------- */
 .xwrap{position:relative; width:min(88vw,430px); height:min(46svh,360px); margin-top:22px; perspective:1500px; perspective-origin:50% 40%}
-.xobj{position:absolute; left:50%; top:50%; width:264px; height:176px; margin:-88px 0 0 -132px; transform-style:preserve-3d;
+.xobj{position:absolute; left:50%; top:50%; width:264px; height:176px; margin:-88px 0 0 -132px; transform-style:preserve-3d; will-change:transform;
   transform:rotateX(calc(var(--ex) * 58deg)) rotateZ(calc(var(--ex) * -32deg + var(--rt) * 1deg)) scale(calc(1 + var(--ex) * .02))}
 .xl{position:absolute; inset:0; border-radius:16px; border:1px solid rgba(255,255,255,.28); padding:12px;
   background:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.05)), rgba(34,14,24,.95);
@@ -72,8 +71,10 @@ html:not(.sc-on) .xcap span{position:static; opacity:1; transform:none}
 .rdwrap svg{display:block; width:100%; height:auto; overflow:visible}
 .rd-base{fill:none; stroke:rgba(255,236,224,.10); stroke-width:34; stroke-linecap:round}
 .rd-mid{fill:none; stroke:rgba(255,236,224,.30); stroke-width:2.5; stroke-linecap:round; stroke-dasharray:.006 .012}
-.rd-fill{fill:none; stroke:url(#rdG); stroke-width:10; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0; filter:drop-shadow(0 0 8px rgba(255,122,61,.7))}
-.rd-car{fill:#FFB72B; stroke:#2B1200; stroke-width:3; filter:drop-shadow(0 0 10px rgba(255,183,43,.9))}
+.rd-fill{fill:none; stroke:url(#rdG); stroke-width:10; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0}
+.rd-glow{fill:none; stroke:#FF7A3D; stroke-opacity:.28; stroke-width:26; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0}
+.rd-car{fill:#FFB72B; stroke:#2B1200; stroke-width:3}
+.rd-car-glow{fill:rgba(255,183,43,.34)}
 .rd-pt circle{fill:rgba(26,10,18,.95); stroke:rgba(255,236,224,.4); stroke-width:3; transition:fill .4s, stroke .4s}
 .rd-pt text{font:800 15px var(--display); fill:var(--ink); text-anchor:middle; dominant-baseline:central}
 .rd-pt.on circle{fill:#FFB72B; stroke:#FFE2A8} .rd-pt.on text{fill:#2B1200}
@@ -131,7 +132,7 @@ html:not(.sc-on) .rd-days{opacity:1}
 
 .gal-foot{position:relative; z-index:2; width:min(1080px,100%); padding-inline:4px; display:flex; align-items:center; gap:14px; margin-top:4px}
 .gal-prog{flex:1; height:4px; border-radius:4px; background:rgba(255,255,255,.12); overflow:hidden}
-.gal-prog i{display:block; height:100%; width:calc(var(--p) * 100%); border-radius:4px; background:linear-gradient(90deg,#FFB72B,#FF7A3D,#F0467F)}
+.gal-prog i{display:block; height:100%; width:100%; transform-origin:left; transform:scaleX(var(--p)); border-radius:4px; background:linear-gradient(90deg,#FFB72B,#FF7A3D,#F0467F)}
 .gal-count{font:600 .8rem/1 var(--mono, monospace); color:var(--mute); letter-spacing:.04em; min-width:5.5em; text-align:right}
 .gal-count b{color:var(--gold)}
 .gal-hint{display:none}

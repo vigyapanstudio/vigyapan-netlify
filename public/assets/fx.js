@@ -29,7 +29,6 @@
       body.insertBefore(aura, body.firstChild);
     }
     while (aura.children.length < 5) aura.appendChild(d.createElement('i'));
-    if (!$('.grain')) { var g = d.createElement('div'); g.className = 'grain'; g.setAttribute('aria-hidden', 'true'); body.appendChild(g); }
     var bar = d.createElement('div'); bar.className = 'scroll-progress'; bar.setAttribute('aria-hidden', 'true'); body.appendChild(bar);
     var glow = null;
     if (motion && fine) { glow = d.createElement('div'); glow.className = 'cursor-glow'; glow.setAttribute('aria-hidden', 'true'); body.appendChild(glow); }
@@ -100,7 +99,7 @@
     }
 
     /* ---------- "in view" switch: graphics pause when off-screen ---------- */
-    var vis = $$('[data-inview]');
+    var vis = $$('[data-inview], .svc.feat, .final');
     if (hasIO && vis.length) {
       var iov = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('vis', e.isIntersecting); }); }, { threshold: 0.15 });
       vis.forEach(function (el) { iov.observe(el); });
@@ -175,40 +174,56 @@
 
     /* ---------- parallax items ---------- */
     var pars = motion ? $$('[data-par]') : [];
-    pars.forEach(function (el) { el.__py = 0; });
+    pars.forEach(function (el) { el.__py = 0; el.__f = parseFloat(el.getAttribute('data-par')) || 0.1; });
 
     /* ---------- one scroll loop for everything ---------- */
     var header = $('header.top');
-    var hueLast = -1, ticking = false;
+    var ticking = false, stuckOn = null, lastY = -1;
+    /* Two-step frame: first READ every position, then WRITE every change.
+       (Mixing them makes the phone re-measure the whole page again and again, which is what felt "hanging".) */
     function frame() {
       ticking = false;
       var y = W.pageYOffset || root.scrollTop, vh = W.innerHeight, max = Math.max(1, root.scrollHeight - vh);
-      var p = clamp(y / max, 0, 1);
-      bar.style.setProperty('--sp', p.toFixed(4));
-      if (header) header.classList.toggle('stuck', y > 14);
-      if (motion && W.innerWidth > 700) {
-        var hq = Math.round(p * 36) / 36;
-        if (hq !== hueLast) { hueLast = hq; aura.style.setProperty('--hue', hq); }
-      }
+      var p = clamp(y / max, 0, 1), i;
+      /* ---- read ---- */
+      var parOut = [], litOut = [], tp = null, liOut = null, cur = null;
       if (motion) {
-        for (var i = 0; i < pars.length; i++) {
-          var el = pars[i], f = parseFloat(el.getAttribute('data-par')) || 0.1, r = el.getBoundingClientRect();
+        for (i = 0; i < pars.length; i++) {
+          var el = pars[i], r = el.getBoundingClientRect();
           if (r.bottom < -300 || r.top > vh + 300) continue;
-          var mid = (r.top - el.__py) + r.height / 2 - vh / 2, ny = clamp(-mid * f, -140, 140);
-          el.__py = ny; el.style.translate = '0 ' + ny.toFixed(1) + 'px';
+          var f = el.__f, mid = (r.top - el.__py) + r.height / 2 - vh / 2;
+          parOut.push([el, clamp(-mid * f, -140, 140)]);
         }
-        lits.forEach(function (L) {
-          var r = L.el.getBoundingClientRect();
-          var pr = clamp((vh * 0.88 - r.top) / (vh * 0.43 + r.height), 0, 1), n = Math.round(pr * L.w.length);
-          L.w.forEach(function (s, k) { var on = k < n; if (s.__on !== on) { s.__on = on; s.classList.toggle('on', on); } });
-        });
+        for (i = 0; i < lits.length; i++) {
+          var L = lits[i], lr = L.el.getBoundingClientRect();
+          if (lr.bottom < -200 || lr.top > vh + 200) { if (L.__done) continue; }
+          var pr = clamp((vh * 0.88 - lr.top) / (vh * 0.43 + lr.height), 0, 1);
+          litOut.push([L, Math.round(pr * L.w.length)]);
+        }
         if (steps) {
           var sr = steps.getBoundingClientRect();
-          steps.style.setProperty('--tp', clamp((vh * 0.82 - sr.top) / (sr.height + vh * 0.25), 0, 1).toFixed(3));
-          stepLis.forEach(function (li) { li.classList.toggle('on', li.getBoundingClientRect().top < vh * 0.78); });
+          tp = clamp((vh * 0.82 - sr.top) / (sr.height + vh * 0.25), 0, 1);
+          liOut = stepLis.map(function (li) { return li.getBoundingClientRect().top < vh * 0.78; });
         }
       }
-      spy();
+      if (spyPairs.length) {
+        for (i = 0; i < spyPairs.length; i++) { var sp = spyPairs[i], sb = sp.s.getBoundingClientRect(); if (sb.top < vh * 0.4 && sb.bottom > vh * 0.25) cur = sp.a; }
+      }
+      /* ---- write ---- */
+      bar.style.setProperty('--sp', p.toFixed(4));
+      var st = y > 14;
+      if (header && st !== stuckOn) { stuckOn = st; header.classList.toggle('stuck', st); }
+      for (i = 0; i < parOut.length; i++) { var po = parOut[i]; po[0].__py = po[1]; po[0].style.translate = '0 ' + po[1].toFixed(1) + 'px'; }
+      for (i = 0; i < litOut.length; i++) {
+        var lo = litOut[i], LL = lo[0], n = lo[1];
+        LL.w.forEach(function (s, k) { var on = k < n; if (s.__on !== on) { s.__on = on; s.classList.toggle('on', on); } });
+        LL.__done = (n >= LL.w.length);
+      }
+      if (tp !== null) {
+        steps.style.setProperty('--tp', tp.toFixed(3));
+        stepLis.forEach(function (li, k) { if (li.__on !== liOut[k]) { li.__on = liOut[k]; li.classList.toggle('on', liOut[k]); } });
+      }
+      if (spyPairs.length && cur !== spyLink) { spyLink = cur; placeBlob(); }
     }
     function queue() { if (!ticking) { ticking = true; W.requestAnimationFrame(frame); } }
     W.addEventListener('scroll', queue, { passive: true });
@@ -245,13 +260,6 @@
         if (s) spyPairs.push({ a: a, s: s });
       });
     }
-    function spy() {
-      if (!spyPairs.length) return;
-      var vh = W.innerHeight, cur = null;
-      spyPairs.forEach(function (p) { var r = p.s.getBoundingClientRect(); if (r.top < vh * 0.4 && r.bottom > vh * 0.25) cur = p.a; });
-      if (cur !== spyLink) { spyLink = cur; placeBlob(); }
-    }
-
     /* ---------- mouse effects (desktop only) ---------- */
     if (motion && fine) {
       var GLASS = '.card,.svc,.steps li,.faq details,.dash,.cl-form,.cl-chip,.stage .chip,.enq,.samplestrip,.plan2,.get article,.sample,.band,.rev,.cta2,.postlist a,.types a,.udyam,.prom,.glass,.final';

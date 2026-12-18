@@ -34,22 +34,24 @@
     /* snow */
     if (reduce) return;
     var cv = d.createElement('canvas'); cv.className = 'xm-snow'; cv.setAttribute('aria-hidden', 'true'); body.appendChild(cv);
-    var cx = cv.getContext('2d'), w = 0, hgt = 0, flakes = [], dpr = Math.min(W.devicePixelRatio || 1, 2), run = true;
+    var cx = cv.getContext('2d'), w = 0, hgt = 0, flakes = [], dpr = Math.min(W.devicePixelRatio || 1, W.innerWidth < 700 ? 1.5 : 2), run = true, lastT = 0;
     function size() { w = W.innerWidth; hgt = W.innerHeight; cv.width = w * dpr; cv.height = hgt * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size(); W.addEventListener('resize', size);
-    var count = W.innerWidth < 700 ? 34 : 70;
+    var count = W.innerWidth < 700 ? 28 : 64;
     for (var j = 0; j < count; j++) flakes.push({ x: Math.random() * w, y: Math.random() * hgt, r: 1 + Math.random() * 2.6, v: .35 + Math.random() * .9, s: Math.random() * 6.28, a: .35 + Math.random() * .5 });
-    function tick() {
+    function tick(t) {
       if (!run) return;
+      /* speed is measured in time, not in frames, so it looks the same on 60, 120 and 144 Hz screens */
+      var dt = lastT ? Math.min(3, (t - lastT) / 16.667) : 1; lastT = t;
       cx.clearRect(0, 0, w, hgt);
       for (var k = 0; k < flakes.length; k++) {
-        var f = flakes[k]; f.y += f.v; f.s += .012; f.x += Math.sin(f.s) * .35;
+        var f = flakes[k]; f.y += f.v * dt; f.s += .012 * dt; f.x += Math.sin(f.s) * .35 * dt;
         if (f.y > hgt + 6) { f.y = -6; f.x = Math.random() * w; }
         cx.globalAlpha = f.a; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.2832); cx.fillStyle = '#fff'; cx.fill();
       }
       W.requestAnimationFrame(tick);
     }
-    d.addEventListener('visibilitychange', function () { var was = run; run = !d.hidden; if (run && !was) W.requestAnimationFrame(tick); });
+    d.addEventListener('visibilitychange', function () { var was = run; run = !d.hidden; if (run && !was) { lastT = 0; W.requestAnimationFrame(tick); } });
     W.requestAnimationFrame(tick);
   }
   if (d.body) go(); else d.addEventListener('DOMContentLoaded', go);

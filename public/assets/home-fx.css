@@ -20,22 +20,22 @@ html.fx-show [data-draw] .dr{stroke-dashoffset:0 !important}
 .orb{position:absolute; left:50%; top:50%; width:400px; height:400px; margin:-200px 0 0 -200px; opacity:.6;
   background:radial-gradient(circle at 30% 26%,rgba(255,226,140,.95),rgba(255,138,64,.8) 36%,rgba(240,70,127,.62) 66%,rgba(139,92,246,.4));
   box-shadow:inset 0 0 70px rgba(255,255,255,.28),0 0 130px rgba(255,122,61,.38);
-  border-radius:46% 54% 62% 38% / 44% 38% 62% 56%; animation:orbmorph 13s ease-in-out infinite alternate}
+  border-radius:46% 54% 62% 38% / 44% 38% 62% 56%; will-change:transform; animation:orbmorph 13s ease-in-out infinite alternate}
 @keyframes orbmorph{
-  0%{border-radius:46% 54% 62% 38% / 44% 38% 62% 56%; transform:rotate(0) scale(1)}
-  50%{border-radius:62% 38% 44% 56% / 52% 62% 38% 48%; transform:rotate(80deg) scale(1.07)}
-  100%{border-radius:38% 62% 56% 44% / 60% 40% 60% 40%; transform:rotate(170deg) scale(.95)}}
+  0%{transform:rotate(0) scale(1)}
+  50%{transform:rotate(80deg) scale(1.07)}
+  100%{transform:rotate(170deg) scale(.95)}}
 .ring{position:absolute; left:50%; top:50%; border-radius:50%; border:1px dashed rgba(255,214,190,.32)}
 .ring::after{content:""; position:absolute; top:-5px; left:50%; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:var(--gold); box-shadow:0 0 14px 3px rgba(255,183,43,.7)}
 .ring.r1{width:430px; height:430px; margin:-215px 0 0 -215px; animation:spin 38s linear infinite}
 .ring.r2{width:520px; height:520px; margin:-260px 0 0 -260px; border-color:rgba(240,70,127,.3); animation:spin 62s linear infinite reverse}
 .ring.r2::after{background:var(--magenta); box-shadow:0 0 14px 3px rgba(240,70,127,.7)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.gem{position:absolute; background:var(--glass); border:1px solid var(--glass-line); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:var(--glass-shadow)}
+.gem{position:absolute; background:var(--glass); border:1px solid var(--glass-line); box-shadow:var(--glass-shadow); will-change:translate}
 .gem.g1{width:74px; height:74px; border-radius:50%; top:6%; left:6%; animation:bob2 7s ease-in-out infinite}
 .gem.g2{width:58px; height:58px; border-radius:18px; bottom:10%; right:2%; transform:rotate(18deg); animation:bob2 9s ease-in-out -3s infinite}
 .gem.g3{width:30px; height:30px; border-radius:50%; top:44%; right:-2%; animation:bob2 6s ease-in-out -1s infinite}
-@keyframes bob2{50%{margin-top:-16px}}
+@keyframes bob2{50%{translate:0 -16px}}
 @media (max-width:860px){
   .orb{width:300px; height:300px; margin:-150px 0 0 -150px}
   .ring.r1{width:360px; height:360px; margin:-180px 0 0 -180px}
@@ -96,6 +96,7 @@ html.fx .steps li:not(.on)::before{background:rgba(255,255,255,.12); color:var(-
   background:conic-gradient(from var(--ang),#FFB72B,#F0467F,#8B5CF6,#FFB72B);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); mask-composite:exclude;
   animation:angspin 7s linear infinite}
+.svc.feat:not(.vis)::before,.final:not(.vis)::before{animation-play-state:paused}
 @keyframes angspin{to{--ang:360deg}}
 .final{position:relative}
 .svc.feat{box-shadow:var(--glass-shadow),0 0 60px rgba(255,150,60,.16)}
@@ -136,6 +137,9 @@ html.fx .steps li:not(.on)::before{background:rgba(255,255,255,.12); color:var(-
   .scan-line{display:none}
   .scan .fl{animation:none !important; opacity:1 !important; scale:1 !important}
   .rot b::after{animation:none}
+}
+@media (hover:none),(max-width:700px){
+  .svc.feat::before,.final::before{animation:none}
 }
 @media print{.marq,.cue{display:none}}
 
