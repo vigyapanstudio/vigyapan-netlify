@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Vigyapan Studio - Christmas theme.
+   This file is only loaded from 18 Dec to 25 Dec 2026 (India time). From 26 Dec
+   the loader at the end of fx.js stops adding it, so the site goes back to normal
+   on its own. Nothing here changes any words or prices.
+   ========================================================================== */
+html.xmas:root{--coral:#E5383B; --orange:#F2623A; --magenta:#E5383B; --violet:#2FBF71; --mint:#5FE3A1}
+html.xmas{scrollbar-color:#8f2a2e #13080E}
+html.xmas ::selection{background:rgba(229,56,59,.55)}
+
+/* warm red + pine-green glow behind everything */
+html.xmas body::before{background:
+  radial-gradient(1100px 700px at 6% -8%, rgba(229,56,59,.26), transparent 60%),
+  radial-gradient(900px 700px at 100% 14%, rgba(47,191,113,.17), transparent 58%),
+  radial-gradient(1000px 800px at 55% 112%, rgba(229,56,59,.16), transparent 62%)}
+html.xmas .aura i:nth-child(1){background:radial-gradient(circle at 30% 30%,#FF8C8C,#E5383B 55%,#9B1B25)}
+html.xmas .aura i:nth-child(2){background:radial-gradient(circle at 40% 35%,#7BEFB0,#2FBF71 60%,#157A45)}
+html.xmas .aura i:nth-child(3){background:radial-gradient(circle at 35% 35%,#FF8C8C,#C72A33 60%,#7E1520)}
+html.xmas .aura i:nth-child(4){background:radial-gradient(circle,#FFE27A,#FFB72B 65%,transparent)}
+html.xmas .aura i:nth-child(5){background:radial-gradient(circle,#7BEFB0,#2FBF71 70%,transparent)}
+html.xmas .sc-glow{background:
+  radial-gradient(46% 42% at 50% 55%, rgba(229,56,59,.30), transparent 70%),
+  radial-gradient(34% 34% at 78% 30%, rgba(47,191,113,.24), transparent 70%),
+  radial-gradient(30% 30% at 20% 70%, rgba(255,183,43,.18), transparent 70%)}
+html.xmas .sec > h2::after{background:linear-gradient(90deg,#E5383B,#FFB72B,#2FBF71); box-shadow:0 0 16px rgba(229,56,59,.5)}
+html.xmas .gal-prog i,html.xmas .scroll-progress{background:linear-gradient(90deg,#E5383B,#FFB72B,#2FBF71)}
+
+/* twinkling string lights along the top of the page */
+.xm-lights{position:fixed; left:0; right:0; top:0; height:32px; z-index:55; pointer-events:none; overflow:hidden;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='32'><path d='M0 1 Q40 27 80 1' fill='none' stroke='%23362018' stroke-width='2'/></svg>") repeat-x 0 0}
+.xm-lights i{position:absolute; top:12px; width:9px; height:13px; margin-left:-4.5px; border-radius:50% 50% 55% 55%; background:var(--c); box-shadow:0 0 10px 2px var(--c); animation:xmBlink 1.8s ease-in-out infinite; animation-delay:var(--d)}
+.xm-lights i::before{content:""; position:absolute; left:2px; top:-4px; width:5px; height:5px; border-radius:1px; background:#2a1b14}
+@keyframes xmBlink{0%,100%{opacity:1; filter:brightness(1.15)} 50%{opacity:.35; filter:brightness(.7)}}
+
+/* falling snow */
+.xm-snow{position:fixed; inset:0; width:100%; height:100%; z-index:50; pointer-events:none}
+
+/* small greeting card, bottom-left (the WhatsApp button is bottom-right) */
+.xm-hello{position:fixed; left:14px; bottom:14px; z-index:58; display:flex; align-items:center; gap:10px; max-width:calc(100vw - 100px);
+  padding:10px 12px 10px 14px; border-radius:16px; color:var(--ink,#FFF4EC); font:600 .85rem/1.25 var(--body,sans-serif);
+  background:linear-gradient(145deg,rgba(229,56,59,.38),rgba(47,191,113,.22)), rgba(24,9,16,.78);
+  border:1px solid rgba(255,255,255,.22); box-shadow:0 12px 34px rgba(0,0,0,.4); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  animation:xmIn .7s .6s both cubic-bezier(.2,.9,.3,1.2)}
+.xm-hello svg{flex:none; width:22px; height:22px}
+.xm-hello b{display:block; font-family:var(--display,inherit); font-weight:800}
+.xm-hello span{display:block; font-weight:500; color:var(--mute,#CDB2A6); font-size:.74rem}
+.xm-hello button{all:unset; cursor:pointer; margin-left:4px; width:22px; height:22px; border-radius:50%; text-align:center; line-height:22px; color:#fff; background:rgba(255,255,255,.14)}
+.xm-hello button:hover{background:rgba(255,255,255,.28)}
+@keyframes xmIn{from{opacity:0; transform:translateY(16px) scale(.96)}to{opacity:1; transform:none}}
+@media (max-width:640px){ .xm-hello{left:10px; bottom:10px} .xm-hello span{display:none} }
+@media (prefers-reduced-motion:reduce){ .xm-lights i{animation:none} .xm-hello{animation:none} }
