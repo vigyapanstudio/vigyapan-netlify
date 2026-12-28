@@ -171,3 +171,28 @@ html:not(.sc-on) .xwrap{margin-block:120px 80px; height:300px}
 html:not(.sc-on) .xcap span:not(:nth-child(3)){display:none}
 html:not(.sc-on) .sc-road .sc-pin{padding-block:70px 60px}
 html:not(.sc-on) .xl .tag{display:none}
+
+/* ---------- scene 4: a day in a shop owner's life ---------- */
+.dstage{position:relative; z-index:2; width:min(94vw,720px); height:330px; margin-top:6px}
+.dchip{position:absolute; left:50%; top:50%; width:160px; height:50px; margin:-25px 0 0 -80px; border-radius:14px; display:grid; place-items:center; padding:0 10px; text-align:center;
+  font:700 .8rem/1.2 var(--display); color:#FFE3DA; background:linear-gradient(145deg,rgba(255,90,69,.30),rgba(255,90,69,.10)), rgba(40,12,16,.92);
+  border:1px solid rgba(255,140,120,.5); box-shadow:0 10px 24px rgba(0,0,0,.35); transition:border-color .45s, background-color .45s, color .45s; will-change:transform}
+.dchip span{grid-area:1/1; transition:opacity .35s}
+.dchip .b{opacity:0}
+.dchip.ok{color:#E6FFF4; background:linear-gradient(145deg,rgba(47,191,143,.34),rgba(47,191,143,.10)), rgba(12,34,28,.94); border-color:rgba(111,231,190,.6)}
+.dchip.ok .a{opacity:0} .dchip.ok .b{opacity:1}
+.dmeter{position:relative; z-index:2; display:flex; gap:10px; margin-top:12px}
+.dmeter div{min-width:100px; padding:9px 10px; border-radius:14px; text-align:center; border:1px solid var(--glass-line); background:rgba(255,255,255,.06)}
+.dmeter small{display:block; white-space:nowrap; font:600 .56rem/1 var(--mono, monospace); letter-spacing:.05em; text-transform:uppercase; color:var(--mute)}
+.dmeter b{display:block; margin-top:6px; font:800 1.05rem/1 var(--display); color:var(--gold)}
+.d-cap{position:relative; z-index:2; margin:12px 0 0; min-height:2.6em; width:min(92vw,520px); text-align:center}
+.d-cap span{position:absolute; inset:0; font:700 clamp(.95rem,2.4vw,1.15rem)/1.25 var(--display); color:var(--ink); opacity:0; transition:opacity .35s}
+.d-cap span.on{opacity:1}
+@media (max-width:559px){ .dstage{height:292px} .dchip{width:150px; margin-left:-75px; font-size:.74rem} }
+@media (max-height:720px){ .sc-day .sc-top p{display:none} .dstage{height:270px} .dmeter{margin-top:6px} }
+/* calm version (no script / reduced motion): the tidy result as a simple grid */
+html:not(.sc-on) .dstage{height:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px}
+html:not(.sc-on) .dchip{position:static; margin:0; width:auto; transform:none !important; color:#E6FFF4; background:linear-gradient(145deg,rgba(47,191,143,.34),rgba(47,191,143,.10)), rgba(12,34,28,.94); border-color:rgba(111,231,190,.6)}
+html:not(.sc-on) .dchip .a{opacity:0} html:not(.sc-on) .dchip .b{opacity:1}
+html:not(.sc-on) .dmeter{display:none}
+html:not(.sc-on) .d-cap{min-height:0} html:not(.sc-on) .d-cap span{position:static; opacity:0; display:none} html:not(.sc-on) .d-cap span:last-child{opacity:1; display:block}

@@ -2,5 +2,10 @@
 .wa-float:hover{transform:translateY(-2px)}
 .wa-float:focus-visible{outline:3px solid #fff; outline-offset:3px}
 .wa-float svg{width:26px; height:26px; flex:none}
+.wa-dot{position:absolute; top:3px; right:3px; width:11px; height:11px; border-radius:50%; background:#1fd16a; border:2px solid #06301a}
+.wa-dot::after{content:""; position:absolute; inset:-5px; border-radius:50%; border:2px solid #1fd16a; opacity:0; animation:waPing 2s ease-out infinite}
+.wa-dot.off{background:#9a8a86} .wa-dot.off::after{display:none}
+@keyframes waPing{0%{opacity:.8; transform:scale(.4)}100%{opacity:0; transform:scale(1.4)}}
+@media (prefers-reduced-motion:reduce){.wa-dot::after{animation:none}}
 @media (max-width:560px){.wa-float{padding:14px; border-radius:50%}.wa-float span{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}}
 @media print{.wa-float{display:none}}

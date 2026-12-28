@@ -23,3 +23,16 @@
   if (c.PIXEL_ID) start(c.PIXEL_ID);
   else if (window.fetch) fetch('/api/site-config').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.pixelId) start(j.pixelId); }).catch(function () {});
 })();
+
+/* ---------- New Year 2027 theme: on from 26 Dec 2026 to 4 Jan 2027 (India time), gone from 5 Jan ---------- */
+(function () {
+  try {
+    if (/^\/(admin|dashboard|login|thank-you)/.test(location.pathname)) return;
+    var now = new Date(), ist = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 330 * 60000);
+    var key = ist.getFullYear() * 10000 + (ist.getMonth() + 1) * 100 + ist.getDate();
+    var force = /[?&]ny=1\b/.test(location.search);
+    if (!force && (key < 20261226 || key > 20270104)) return;
+    var d = document, l = d.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/ny.css'; d.head.appendChild(l);
+    var s = d.createElement('script'); s.src = '/assets/ny.js'; s.defer = true; d.head.appendChild(s);
+  } catch (e) {}
+})();

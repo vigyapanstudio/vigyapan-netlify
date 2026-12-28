@@ -112,12 +112,50 @@
       return fn;
     }
 
+    /* ------- scene 4: a day in a shop owner's life (loose ends tie themselves up) ------- */
+    function setupDay(el) {
+      var stage = $('.dstage', el), chips = $$('.dchip', el), words = $$('.sc-word', el);
+      var clock = $('.d-clock', el), miss = $('.d-miss', el), state = $('.d-state', el), caps = $$('.d-cap span', el);
+      var cfg = chips.map(function (c) { return { fx: parseFloat(c.style.getPropertyValue('--cx')) || 0, fy: parseFloat(c.style.getPropertyValue('--cy')) || 0, r: parseFloat(c.style.getPropertyValue('--cr')) || 0 }; });
+      var W0 = 0, H0 = 0, cols = 4, cw = 150, rh = 58, lastP = -1, okOn = null, lastClock = '', lastCap = -1;
+      function measure() {
+        W0 = stage.clientWidth; H0 = stage.clientHeight;
+        cols = W0 >= 560 ? 4 : 2; cw = Math.min(170, (W0 - 12) / cols); rh = W0 >= 560 ? 62 : 60;
+        lastP = -1;
+      }
+      measure();
+      var fn = function (p) {
+        if (Math.abs(p - lastP) < .0004) return;
+        lastP = p;
+        var t = smooth(p, .4, .62), vw = W.innerWidth, rows = Math.ceil(chips.length / cols), i;
+        for (i = 0; i < chips.length; i++) {
+          var c = cfg[i], col = i % cols, row = (i / cols) | 0;
+          var gx = (col - (cols - 1) / 2) * cw, gy = (row - (rows - 1) / 2) * rh;
+          var jx = Math.sin(p * 14 + i * 1.7) * 7 * (1 - t), jy = Math.cos(p * 11 + i * 2.3) * 6 * (1 - t);
+          var x = (c.fx * W0 + jx) * (1 - t) + gx * t, y = (c.fy * H0 + jy) * (1 - t) + gy * t, r = c.r * (1 - t);
+          chips[i].style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg)';
+        }
+        var ok = t > .5;
+        if (ok !== okOn) { okOn = ok; chips.forEach(function (c) { c.classList.toggle('ok', ok); }); if (state) state.textContent = ok ? 'Organised' : 'Messy'; if (miss) miss.textContent = ok ? '0' : '9'; }
+        var mins = 540 + Math.round(p * 48) * 15, h = ((mins / 60) | 0), m = mins % 60, ap = h >= 12 ? 'pm' : 'am', hh = h > 12 ? h - 12 : h;
+        var ck = hh + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
+        if (clock && ck !== lastClock) { lastClock = ck; clock.textContent = ck; }
+        var k = p < .38 ? 0 : p < .62 ? 1 : 2;
+        if (k !== lastCap) { lastCap = k; caps.forEach(function (s, n) { s.classList.toggle('on', n === k); }); }
+        if (words[0]) words[0].style.transform = 'translate3d(' + ((p - .5) * -.7 * vw).toFixed(1) + 'px,-98%,0)';
+        if (words[1]) words[1].style.transform = 'translate3d(' + ((p - .5) * .7 * vw - .2 * vw).toFixed(1) + 'px,-2%,0)';
+      };
+      fn.measure = measure;
+      return fn;
+    }
+
     scenes.forEach(function (el) {
       var kind = el.getAttribute('data-story'), upd = null;
       try {
         if (kind === 'build') upd = setupBuild(el);
         else if (kind === 'road') upd = setupRoad(el);
         else if (kind === 'gal') upd = setupGallery(el);
+        else if (kind === 'day') upd = setupDay(el);
       } catch (e) { if (W.console) console.warn('story:', e); }
       if (upd) live.push({ el: el, upd: upd, kind: kind });
     });

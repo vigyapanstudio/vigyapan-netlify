@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Vigyapan Studio - New Year 2027 theme (fireworks, confetti, gold lights, greeting).
+   Loaded only from 26 Dec 2026 to 4 Jan 2027 (India time). From 5 Jan the loader in
+   site.js stops adding it, so the site goes back to normal on its own.
+   Only transform / opacity animations are used, so scrolling stays smooth.
+   ========================================================================== */
+html.ny:root{--coral:#FFB72B; --orange:#FFC857; --magenta:#FF5CA8; --violet:#7C5CFF; --mint:#5AD1FF}
+html.ny{scrollbar-color:#6a5420 #0B0A1A}
+html.ny ::selection{background:rgba(255,183,43,.5)}
+
+/* midnight-blue + gold glow behind everything */
+html.ny body::before{background:
+  radial-gradient(1100px 700px at 8% -8%, rgba(255,183,43,.22), transparent 60%),
+  radial-gradient(900px 700px at 100% 12%, rgba(124,92,255,.26), transparent 58%),
+  radial-gradient(1000px 800px at 50% 112%, rgba(255,92,168,.16), transparent 62%)}
+html.ny .aura i:nth-child(1){background:radial-gradient(circle at 30% 30%,#FFE9A8,#FFB72B 55%,#9A6A0B)}
+html.ny .aura i:nth-child(2){background:radial-gradient(circle at 40% 35%,#B7A6FF,#7C5CFF 60%,#3A2A99)}
+html.ny .aura i:nth-child(3){background:radial-gradient(circle at 35% 35%,#FFA8D0,#FF5CA8 60%,#8E1E55)}
+html.ny .aura i:nth-child(4){background:radial-gradient(circle,#FFE9A8,#FFB72B 65%,transparent)}
+html.ny .aura i:nth-child(5){background:radial-gradient(circle,#9BE4FF,#5AD1FF 70%,transparent)}
+html.ny .sc-glow{background:
+  radial-gradient(46% 42% at 50% 55%, rgba(255,183,43,.26), transparent 70%),
+  radial-gradient(34% 34% at 78% 30%, rgba(124,92,255,.28), transparent 70%),
+  radial-gradient(30% 30% at 20% 70%, rgba(255,92,168,.2), transparent 70%)}
+html.ny .sec > h2::after{background:linear-gradient(90deg,#FFB72B,#FF5CA8,#7C5CFF); box-shadow:0 0 16px rgba(255,183,43,.5)}
+html.ny .gal-prog i,html.ny .scroll-progress{background:linear-gradient(90deg,#FFE9A8,#FFB72B,#FF5CA8,#7C5CFF)}
+
+/* string of gold party lights along the top */
+.ny-lights{position:fixed; left:0; right:0; top:0; height:34px; z-index:55; pointer-events:none; overflow:hidden;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='34'><path d='M0 1 Q40 28 80 1' fill='none' stroke='%23584417' stroke-width='2'/></svg>") repeat-x 0 0}
+.ny-lights i{position:absolute; top:13px; width:9px; height:9px; margin-left:-4.5px; background:var(--c); border-radius:50%; box-shadow:0 0 10px 2px var(--c); animation:nyBlink 1.6s ease-in-out infinite; animation-delay:var(--d); will-change:opacity}
+.ny-lights i:nth-child(3n){width:7px; height:7px; top:15px}
+@keyframes nyBlink{0%,100%{opacity:1} 50%{opacity:.35}}
+
+/* twinkling stars scattered on the screen edges */
+.ny-stars{position:fixed; inset:0; z-index:49; pointer-events:none; overflow:hidden}
+.ny-stars i{position:absolute; width:var(--s); height:var(--s); left:var(--x); top:var(--y); opacity:0;
+  background:radial-gradient(circle,#fff 0 18%,rgba(255,225,150,.9) 19% 30%,transparent 31%);
+  animation:nyTw 3.4s ease-in-out infinite; animation-delay:var(--d)}
+.ny-stars i::before,.ny-stars i::after{content:""; position:absolute; left:50%; top:50%; background:linear-gradient(90deg,transparent,#FFE9A8,transparent); width:260%; height:2px; margin:-1px 0 0 -130%; border-radius:2px}
+.ny-stars i::after{transform:rotate(90deg)}
+@keyframes nyTw{0%,100%{opacity:0; transform:scale(.4) rotate(0)} 50%{opacity:.95; transform:scale(1) rotate(45deg)}}
+
+/* fireworks + confetti canvas */
+.ny-fx{position:fixed; inset:0; width:100%; height:100%; z-index:52; pointer-events:none}
+html.ny-lock .ny-fx{z-index:140}
+html.ny-lock{overflow:hidden}
+
+/* greeting card, bottom-left (the WhatsApp button is bottom-right) */
+.ny-hello{position:fixed; left:14px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); z-index:58; display:flex; align-items:center; gap:12px; max-width:min(380px,calc(100vw - 96px));
+  padding:12px 12px 12px 14px; border-radius:18px; color:var(--ink,#FFF4EC); font:600 .85rem/1.25 var(--body,sans-serif);
+  background:linear-gradient(145deg,rgba(255,183,43,.34),rgba(124,92,255,.28)), rgba(12,10,30,.94);
+  border:1px solid rgba(255,225,150,.4); box-shadow:0 12px 34px rgba(0,0,0,.45);
+  animation:nyIn .7s .9s both cubic-bezier(.2,.9,.3,1.2)}
+.ny-hello .yr{flex:none; font:800 1.15rem/1 var(--display,inherit); padding:9px 10px; border-radius:12px; color:#2b1d00; background:linear-gradient(135deg,#FFE9A8,#FFB72B)}
+.ny-hello b{display:block; font-family:var(--display,inherit); font-weight:800}
+.ny-hello span{display:block; font-weight:500; color:var(--mute,#CDB2A6); font-size:.74rem; margin-top:2px}
+.ny-hello a{display:inline-block; margin-top:6px; font-weight:700; font-size:.78rem; color:#FFD36B; text-decoration:none}
+.ny-hello a:hover{text-decoration:underline}
+.ny-hello button{all:unset; cursor:pointer; align-self:flex-start; width:22px; height:22px; border-radius:50%; text-align:center; line-height:22px; color:#fff; background:rgba(255,255,255,.14)}
+.ny-hello button:hover{background:rgba(255,255,255,.28)}
+@keyframes nyIn{from{opacity:0; transform:translateY(16px) scale(.96)}to{opacity:1; transform:none}}
+@media (max-width:640px){ .ny-hello span{display:none} .ny-hello a{margin-top:3px} }
+
+/* full-screen welcome: 2026 flips into 2027 (shown once per visit) */
+.ny-splash{position:fixed; inset:0; z-index:130; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; cursor:pointer;
+  background:radial-gradient(70% 55% at 50% 42%, rgba(255,183,43,.22), transparent 70%), radial-gradient(60% 50% at 80% 90%, rgba(124,92,255,.35), transparent 70%), #080716;
+  opacity:0; animation:nySIn .5s ease forwards; transition:opacity .7s ease}
+.ny-splash.out{opacity:0 !important; pointer-events:none}
+@keyframes nySIn{to{opacity:1}}
+.ny-splash .k{font:600 .8rem/1 var(--mono,ui-monospace,monospace); letter-spacing:.32em; text-transform:uppercase; color:#FFD36B; opacity:0; transform:translateY(10px); transition:opacity .8s, transform .8s}
+.ny-splash .yr{display:flex; gap:.04em; margin:.18em 0 .1em; font:800 clamp(5rem,26vw,12rem)/1 var(--display,system-ui,sans-serif); }
+.ny-splash .yr span{display:block; height:1em; overflow:hidden}
+.ny-splash .yr span b{display:block; font-weight:inherit; color:transparent; background:linear-gradient(180deg,#FFF3C4,#FFB72B 55%,#B26B00) 0 0/100% 1em repeat-y; -webkit-background-clip:text; background-clip:text}
+.ny-splash .yr .flip b{animation:nyFlip .9s 1.3s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes nyFlip{to{transform:translateY(-1em)}}
+.ny-splash .yr span{opacity:0; transform:translateY(24px); animation:nyDig .7s calc(.15s * var(--i)) cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes nyDig{to{opacity:1; transform:none}}
+.ny-splash .h{font:800 clamp(1.6rem,6vw,3rem)/1.1 var(--display,system-ui,sans-serif); color:#fff; opacity:0; transform:translateY(14px); transition:opacity .8s .15s, transform .8s .15s}
+.ny-splash .s{max-width:30em; margin-top:.8em; font:500 clamp(.95rem,2.6vw,1.1rem)/1.5 var(--body,system-ui,sans-serif); color:#cfc8e8; opacity:0; transition:opacity .8s .4s}
+.ny-splash .go{all:unset; cursor:pointer; margin-top:1.6em; padding:.8em 1.6em; border-radius:99px; font:700 .95rem/1 var(--body,system-ui,sans-serif); color:#2b1d00; background:linear-gradient(135deg,#FFE9A8,#FFB72B); box-shadow:0 10px 30px rgba(255,183,43,.35); opacity:0; transition:opacity .8s .7s}
+.ny-splash .go:focus-visible{outline:3px solid #fff; outline-offset:3px}
+.ny-splash.show .k,.ny-splash.show .h,.ny-splash.show .s,.ny-splash.show .go{opacity:1; transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .ny-lights i,.ny-stars i{animation:none} .ny-stars i{opacity:.7} .ny-hello{animation:none}
+}
